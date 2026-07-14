@@ -91,27 +91,80 @@ function CircleProgress({ pct, color }: { pct: number; color: string }) {
 
 function StudentLandingPreview() {
   const activities = [
-    { icon: <Target size={16} />, title: "Personal Learning Tips", desc: "Start by explaining a new idea in your own words before asking for help." },
-    { icon: <Search size={16} />, title: "Suggested Next Activity", desc: "Compare one claim with two reliable sources and note what you discover." },
-    { icon: <FileText size={16} />, title: "Reflection Prompt", desc: "What evidence changed or strengthened your thinking today?" },
+    {
+      icon: <Target size={16} />,
+      title: "Personal Learning Tips",
+      desc: "Start by explaining a new idea in your own words before asking for help to build your independent understanding."
+    },
+    {
+      icon: <Search size={16} />,
+      title: "Suggested Next Activity",
+      desc: "Compare one claim with two reliable sources and verify facts before accepting statements as absolute truth."
+    },
+    {
+      icon: <FileText size={16} />,
+      title: "Reflection Prompt",
+      desc: "What evidence changed or strengthened your thinking today? Reflect on your research journey."
+    },
+    {
+      icon: <Shield size={16} />,
+      title: "Independent Learning Tips",
+      desc: "Use AI as a constructive brainstorm partner or critic to refine your ideas, not as an easy shortcut to bypass effort."
+    },
   ];
 
   return (
     <>
       <div>
-        <div className="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 text-sm font-medium px-4 py-2 rounded-full mb-5 border border-indigo-100"><Brain size={15} />Your Learning Path</div>
-        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4" style={JKS}>Grow Your Skills Independently</h2>
-        <p className="text-slate-500 text-lg mb-6 leading-relaxed">LearnWise helps you build critical thinking, reflection, and verification habits one purposeful activity at a time.</p>
+        <div className="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 text-sm font-medium px-4 py-2 rounded-full mb-5 border border-indigo-100">
+          <Brain size={15} />
+          Your Learning Path
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4" style={JKS}>
+          Grow Your Skills Independently
+        </h2>
+        <p className="text-slate-500 text-lg mb-6 leading-relaxed">
+          LearnWise helps you build critical thinking, reflection, and verification habits one purposeful activity at a time.
+        </p>
         <div className="space-y-4">
-          {activities.map((activity) => <div key={activity.title} className="flex gap-4 rounded-[20px] border border-slate-200 bg-white p-4"><div className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">{activity.icon}</div><div><div className="text-sm font-medium text-slate-900" style={JKS}>{activity.title}</div><p className="mt-0.5 text-xs leading-relaxed text-slate-500">{activity.desc}</p></div></div>)}
+          {activities.map((activity) => (
+            <div key={activity.title} className="flex gap-4 rounded-[20px] border border-slate-200 bg-white p-4 hover:border-indigo-200 hover:shadow-sm transition-all">
+              <div className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                {activity.icon}
+              </div>
+              <div>
+                <div className="text-sm font-medium text-slate-900" style={JKS}>
+                  {activity.title}
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                  {activity.desc}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <div className="overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm">
-        <div className="flex items-center gap-3 border-b border-indigo-200 bg-indigo-50 p-4"><CheckCircle size={18} className="text-indigo-600" /><span className="text-sm font-semibold text-indigo-900" style={JKS}>Your Next Learning Step</span></div>
+        <div className="flex items-center gap-3 border-b border-indigo-200 bg-indigo-50 p-4">
+          <CheckCircle size={18} className="text-indigo-600" />
+          <span className="text-sm font-semibold text-indigo-900" style={JKS}>Your Next Learning Step</span>
+        </div>
         <div className="space-y-4 p-5">
-          <div className="rounded-xl border border-slate-100 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Recommended Practice</p><p className="mt-1 text-sm font-semibold text-slate-900" style={JKS}>Verify a claim before accepting it</p><p className="mt-1 text-xs leading-relaxed text-slate-500">Choose a claim from class, compare two sources, then write a one-sentence conclusion.</p></div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Reflection Prompt</p><p className="mt-1 text-sm text-amber-900">How did checking sources affect your confidence in the information?</p></div>
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs"><span className="font-medium text-green-700">Independent practice</span><span className="text-slate-400">Estimated 10 min</span></div>
+          <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">Recommended Practice</p>
+            <p className="mt-1 text-sm font-semibold text-slate-900" style={JKS}>Verify a claim before accepting it</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              Choose a claim from class, compare two sources, then write a one-sentence conclusion.
+            </p>
+          </div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">Reflection Prompt</p>
+            <p className="mt-1 text-sm text-amber-900">How did checking sources affect your confidence in the information?</p>
+          </div>
+          <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+            <span className="font-medium text-green-700">Independent practice</span>
+            <span className="text-slate-400">Estimated 10 min</span>
+          </div>
         </div>
       </div>
     </>
@@ -498,88 +551,94 @@ export function LandingPage({ onGetStarted, role }: Props) {
         </div>
       </section>
 
-      {/* ── 5. TEACHER GUIDANCE ── */}
+      {/* ── 5. TEACHER GUIDANCE / STUDENT PREVIEW ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-amber-50 text-amber-700 text-sm font-medium px-4 py-2 rounded-full mb-5 border border-amber-100">
-              <AlertTriangle size={15} />
-              Teacher Guidance System
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4" style={JKS}>
-              Teacher Guidance
-            </h2>
-            <p className="text-slate-500 text-lg mb-6 leading-relaxed">
-              When a student's learning independence drops below a healthy level, LearnWise alerts the teacher and suggests practical, evidence-based next steps.
-            </p>
-            <div className="space-y-4">
-              {[
-                { icon: "💪", title: "Encourage Independent Problem Solving", desc: "Assign problems that students must attempt on their own for at least 30 minutes before turning to any assistance." },
-                { icon: "📓", title: "Assign Reflection Exercises", desc: "Ask students to write down their thinking process before and after using AI, making the reasoning visible and teachable." },
-                { icon: "🔍", title: "Guide Structured Information Verification", desc: "Replace open-ended AI access with specific source-checking tasks designed to build verification skills." },
-              ].map((a) => (
-                <div key={a.title} className="flex gap-4 p-4 bg-white border border-[#E2E8F0] rounded-[20px] hover:border-indigo-200 hover:shadow-sm transition-all">
-                  <div className="text-xl flex-none">{a.icon}</div>
-                  <div>
-                    <div className="font-medium text-slate-900 text-sm mb-0.5" style={JKS}>{a.title}</div>
-                    <p className="text-xs text-slate-500 leading-relaxed">{a.desc}</p>
-                  </div>
+          {role === "student" ? (
+            <StudentLandingPreview />
+          ) : (
+            <>
+              <div>
+                <div className="inline-flex items-center gap-2 bg-amber-50 text-amber-700 text-sm font-medium px-4 py-2 rounded-full mb-5 border border-amber-100">
+                  <AlertTriangle size={15} />
+                  Teacher Guidance System
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Guidance mockup */}
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl shadow-sm overflow-hidden">
-            <div className="bg-amber-50 border-b border-amber-200 p-4 flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-              <span className="font-semibold text-amber-800 text-sm" style={JKS}>3 Students Need Support</span>
-              <span className="ml-auto text-xs text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full font-medium">Needs Attention</span>
-            </div>
-            <div className="p-5 space-y-4">
-              {AT_RISK_STUDENTS.map((s) => (
-                <div key={s.name} className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">
-                        {s.name.split(" ").map((n: string) => n[0]).join("")}
-                      </div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4" style={JKS}>
+                  Teacher Guidance
+                </h2>
+                <p className="text-slate-500 text-lg mb-6 leading-relaxed">
+                  When a student's learning independence drops below a healthy level, LearnWise alerts the teacher and suggests practical, evidence-based next steps.
+                </p>
+                <div className="space-y-4">
+                  {[
+                    { icon: "💪", title: "Encourage Independent Problem Solving", desc: "Assign problems that students must attempt on their own for at least 30 minutes before turning to any assistance." },
+                    { icon: "📓", title: "Assign Reflection Exercises", desc: "Ask students to write down their thinking process before and after using AI, making the reasoning visible and teachable." },
+                    { icon: "🔍", title: "Guide Structured Information Verification", desc: "Replace open-ended AI access with specific source-checking tasks designed to build verification skills." },
+                  ].map((a) => (
+                    <div key={a.title} className="flex gap-4 p-4 bg-white border border-[#E2E8F0] rounded-[20px] hover:border-indigo-200 hover:shadow-sm transition-all">
+                      <div className="text-xl flex-none">{a.icon}</div>
                       <div>
-                        <div className="font-medium text-slate-900 text-sm">{s.name}</div>
-                        <div className="text-xs text-red-500 font-medium">AI Reliance: {s.dependency}%</div>
+                        <div className="font-medium text-slate-900 text-sm mb-0.5" style={JKS}>{a.title}</div>
+                        <p className="text-xs text-slate-500 leading-relaxed">{a.desc}</p>
                       </div>
                     </div>
-                    <span className="text-xs bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-full font-medium">At Risk</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <span>MIL Score:</span>
-                    <div className="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                      <div className="h-full bg-red-400 rounded-full" style={{ width: `${s.score}%` }} />
-                    </div>
-                    <span className="font-semibold text-red-600 w-6">{s.score}</span>
-                  </div>
-                  <div className="flex gap-2 mt-3">
-                    <button
-                      onClick={() => setSentGuidance(sentGuidance === s.name ? null : s.name)}
-                      className={`flex-1 text-xs py-1.5 rounded-lg font-medium transition-colors ${sentGuidance === s.name ? "bg-green-600 text-white" : "bg-indigo-600 text-white hover:bg-indigo-700"}`}
-                      style={JKS}
-                    >
-                      {sentGuidance === s.name ? "✓ Guidance Sent" : "Send Guidance"}
-                    </button>
-                    <button disabled className="text-xs border border-[#E2E8F0] text-slate-400 px-3 py-1.5 rounded-lg cursor-not-allowed opacity-60">
-                      View Profile
-                    </button>
-                  </div>
-                </div>
-              ))}
-              <div className="text-center pt-1">
-                <div className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
-                  <div className="w-2 h-2 rounded-full bg-green-500" />
-                  5 students in healthy zone · 2 in moderate range
+                  ))}
                 </div>
               </div>
-            </div>
-          </div>
+
+              {/* Guidance mockup */}
+              <div className="bg-white border border-[#E2E8F0] rounded-2xl shadow-sm overflow-hidden">
+                <div className="bg-amber-50 border-b border-amber-200 p-4 flex items-center gap-3">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
+                  <span className="font-semibold text-amber-800 text-sm" style={JKS}>3 Students Need Support</span>
+                  <span className="ml-auto text-xs text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full font-medium">Needs Attention</span>
+                </div>
+                <div className="p-5 space-y-4">
+                  {AT_RISK_STUDENTS.map((s) => (
+                    <div key={s.name} className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold">
+                            {s.name.split(" ").map((n: string) => n[0]).join("")}
+                          </div>
+                          <div>
+                            <div className="font-medium text-slate-900 text-sm">{s.name}</div>
+                            <div className="text-xs text-red-500 font-medium">AI Reliance: {s.dependency}%</div>
+                          </div>
+                        </div>
+                        <span className="text-xs bg-red-50 text-red-600 border border-red-200 px-2 py-0.5 rounded-full font-medium">At Risk</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
+                        <span>MIL Score:</span>
+                        <div className="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div className="h-full bg-red-400 rounded-full" style={{ width: `${s.score}%` }} />
+                        </div>
+                        <span className="font-semibold text-red-600 w-6">{s.score}</span>
+                      </div>
+                      <div className="flex gap-2 mt-3">
+                        <button
+                          onClick={() => setSentGuidance(sentGuidance === s.name ? null : s.name)}
+                          className={`flex-1 text-xs py-1.5 rounded-lg font-medium transition-colors ${sentGuidance === s.name ? "bg-green-600 text-white" : "bg-indigo-600 text-white hover:bg-indigo-700"}`}
+                          style={JKS}
+                        >
+                          {sentGuidance === s.name ? "✓ Guidance Sent" : "Send Guidance"}
+                        </button>
+                        <button disabled className="text-xs border border-[#E2E8F0] text-slate-400 px-3 py-1.5 rounded-lg cursor-not-allowed opacity-60">
+                          View Profile
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="text-center pt-1">
+                    <div className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                      <div className="w-2 h-2 rounded-full bg-green-500" />
+                      5 students in healthy zone · 2 in moderate range
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
