@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { LandingPage } from "./components/LandingPage";
 import { StudentDashboard } from "./components/StudentDashboard";
@@ -44,6 +44,9 @@ export default function App() {
   const [page, setPage] = useState<Page>("landing");
   const [role, setRole] = useState<Role>("student");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const walkthroughMode = useMemo(() => new URLSearchParams(window.location.search).get("walkthrough") === "1", []);
+  const [camera, setCamera] = useState({ scale: 1, x: 0, y: 0 });
+  const [cursor, setCursor] = useState({ x: 80, y: 100, visible: false, pressed: false, duration: 900 });
 
   const navItems = role === "student" ? STUDENT_NAV : TEACHER_NAV;
 
@@ -80,6 +83,154 @@ export default function App() {
   };
 
   const showNav = page !== "landing";
+
+  useEffect(() => {
+    if (!walkthroughMode) return;
+
+    let cancelled = false;
+
+    const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+    const setCameraPreset = (scale: number, x: number, y: number) => {
+      if (cancelled) return;
+      setCamera({ scale, x, y });
+    };
+
+    const moveCursorTo = async (x: number, y: number, duration = 1200) => {
+      if (cancelled) return;
+      setCursor((prev) => ({ ...prev, x, y, visible: true, pressed: false, duration }));
+      await wait(duration + 80);
+    };
+
+    const moveCursorToElement = async (el: Element | null, duration = 1100) => {
+      if (!el || cancelled) return;
+      const rect = el.getBoundingClientRect();
+      const x = rect.left + Math.max(16, Math.min(rect.width - 16, rect.width * 0.5));
+      const y = rect.top + Math.max(16, Math.min(rect.height - 16, rect.height * 0.5));
+      await moveCursorTo(x, y, duration);
+    };
+
+    const clickElement = async (el: HTMLButtonElement | null) => {
+      if (!el || cancelled) return;
+      await moveCursorToElement(el, 900);
+      if (cancelled) return;
+      setCursor((prev) => ({ ...prev, pressed: true, duration: 140 }));
+      await wait(140);
+      el.click();
+      setCursor((prev) => ({ ...prev, pressed: false, duration: 220 }));
+      await wait(320);
+    };
+
+    const findButton = (label: string) =>
+      Array.from(document.querySelectorAll("button")).find((btn) =>
+        btn.textContent?.replace(/\s+/g, " ").trim().includes(label),
+      ) as HTMLButtonElement | undefined;
+
+    const scrollToElement = async (text: string, block: ScrollLogicalPosition = "center") => {
+      if (cancelled) return;
+      const el = Array.from(document.querySelectorAll("h1,h2,h3,p,span,button")).find((node) =>
+        node.textContent?.replace(/\s+/g, " ").trim().includes(text),
+      );
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block });
+      await moveCursorToElement(el, 1300);
+      await wait(900);
+    };
+
+    const typeIntoSearch = async (value: string) => {
+      if (cancelled) return;
+      const input = document.querySelector('input[placeholder="Search resources..."]') as HTMLInputElement | null;
+      if (!input) return;
+      await moveCursorToElement(input, 900);
+      input.focus();
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      await wait(250);
+      for (const char of value) {
+        if (cancelled) return;
+        input.value += char;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        await wait(90);
+      }
+      await wait(500);
+    };
+
+    const run = async () => {
+      setRole("student");
+      setPage("landing");
+      window.scrollTo({ top: 0, behavior: "auto" });
+      setCameraPreset(1.03, 0, 0);
+      await wait(1400);
+
+      await scrollToElement("Expected Learning Outcomes", "start");
+      setCameraPreset(1.015, -6, -8);
+      await scrollToElement("Shaping Responsible Thinkers", "center");
+      setCameraPreset(1.02, 10, -12);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      await wait(1500);
+
+      await clickElement(findButton("Explore the Platform") ?? null);
+      setCameraPreset(1.015, 8, -6);
+      await wait(1200);
+
+      await clickElement(findButton("Start Module") ?? null);
+      await clickElement(findButton("Add to My Practice") ?? null);
+      await wait(900);
+
+      setPage("traffic-light");
+      setCameraPreset(1.02, -10, -8);
+      await wait(1000);
+      await clickElement(findButton("Yellow Zone") ?? null);
+      await clickElement(findButton("Red Zone") ?? null);
+      await wait(900);
+
+      setPage("leaderboard");
+      setCameraPreset(1.02, 8, -6);
+      await wait(1000);
+      await clickElement(findButton("Class View: Week") ?? null);
+      await clickElement(findButton("Class View: Month") ?? null);
+      await clickElement(findButton("📈 My Growth") ?? null);
+      await wait(700);
+
+      setRole("teacher");
+      setPage("teacher-dashboard");
+      setCameraPreset(1.02, -10, -10);
+      await wait(1200);
+      await clickElement(findButton("Create Class Discussion") ?? null);
+      await clickElement(findButton("Close") ?? null);
+      await wait(900);
+
+      setPage("resources");
+      setCameraPreset(1.015, 8, -8);
+      await wait(1100);
+      await typeIntoSearch("verification");
+      await clickElement(findButton("Case Studies") ?? null);
+      await clickElement(findButton("All Resources") ?? null);
+      await wait(800);
+
+      setPage("teacher-milestones");
+      setCameraPreset(1.02, -6, -12);
+      await wait(1000);
+      window.scrollTo({ top: 600, behavior: "smooth" });
+      await moveCursorTo(window.innerWidth * 0.7, window.innerHeight * 0.7, 1200);
+      await wait(1200);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      await wait(900);
+
+      setPage("landing");
+      setCameraPreset(0.985, 0, 0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      await moveCursorTo(window.innerWidth * 0.5, 74, 1400);
+      await wait(1800);
+      setCameraPreset(0.97, 0, 0);
+      await wait(2200);
+    };
+
+    run();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [walkthroughMode]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -191,7 +342,37 @@ export default function App() {
         )}
       </nav>
 
-      <main>{renderPage()}</main>
+      <main
+        style={
+          walkthroughMode
+            ? {
+                transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`,
+                transformOrigin: "50% 16%",
+                transition: "transform 2600ms cubic-bezier(0.22, 1, 0.36, 1)",
+                willChange: "transform",
+              }
+            : undefined
+        }
+      >
+        {renderPage()}
+      </main>
+
+      {walkthroughMode && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-[70]"
+          style={{
+            transform: `translate(${cursor.x}px, ${cursor.y}px) scale(${cursor.pressed ? 0.88 : 1})`,
+            transition: `transform ${cursor.duration}ms cubic-bezier(0.2, 0.9, 0.2, 1)`,
+            opacity: cursor.visible ? 1 : 0,
+          }}
+        >
+          <div
+            className="h-5 w-5 rounded-full border border-slate-900/25 bg-white/95 shadow-md"
+            style={{ transform: "translate(-50%, -50%)" }}
+          />
+        </div>
+      )}
     </div>
   );
 }
